@@ -22,12 +22,12 @@ public class TargetSpawner : MonoBehaviour
         GameObject targetObj = Instantiate(targetPrefab, randomPos, Quaternion.identity);
         Target targetScript = targetObj.GetComponent<Target>();
 
-        // Случайные параметры для мишени
+        
         float randomMass = Random.Range(1f, 5f);
         float randomRadius = Random.Range(0.4f, 1f);
         targetScript.SetParameters(randomMass, randomRadius);
 
-        // Задаём начальную горизонтальную скорость
+        
         Rigidbody rb = targetObj.GetComponent<Rigidbody>();
         rb.linearVelocity = new Vector3(Random.Range(-2f, 2f), 0, Random.Range(-2f, 2f));
     }

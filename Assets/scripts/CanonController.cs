@@ -45,15 +45,15 @@ public class CannonController : MonoBehaviour
 
     void HandleMovement()
     {
-        float v = Input.GetAxis("Vertical");     // W = +1, S = -1
-        float h = Input.GetAxis("Horizontal");   // D = +1, A = -1
+        float v = Input.GetAxis("Vertical");     
+        float h = Input.GetAxis("Horizontal");   
 
-        // Движение вперёд/назад по локальной оси Z пушки
+        
         Vector3 move = -transform.forward * v + -transform.right * h;
         move.y = 0;
         transform.position += move.normalized * moveSpeed * Time.deltaTime;
 
-        // Поворот базы: Q — влево, E — вправо
+        
         float yaw = 0f;
         if (Input.GetKey(KeyCode.Q)) yaw = -1f;
         if (Input.GetKey(KeyCode.E)) yaw = 1f;
@@ -64,11 +64,11 @@ public class CannonController : MonoBehaviour
 
     void HandleAiming()
     {
-        // Наклон ствола (pitch) — можно мышью или R/F (или стрелками)
+        
         float pitchInput = 0f;
         if (Input.GetKey(KeyCode.R)) pitchInput = 1f;
         if (Input.GetKey(KeyCode.F)) pitchInput = -1f;
-        // Опционально: мышь по вертикали
+        
         pitchInput += Input.GetAxis("Mouse Y") * 0.5f;
 
         pitchAngle = Mathf.Clamp(pitchAngle - pitchInput * pitchSpeed * Time.deltaTime, minPitch, maxPitch);
@@ -106,11 +106,6 @@ public class CannonController : MonoBehaviour
     {
         if (cameraRig == null) return;
 
-        // Камера держится за пушкой на расстоянии (третье лицо)
-        // Если камера — child у CameraRig и CameraRig — child у Cannon, то она следует автоматически.
-        // Но если хотим плавный след:
-        // cameraRig.position = Vector3.Lerp(cameraRig.position, transform.position + offset, Time.deltaTime * smooth);
-        // cameraRig.rotation = Quaternion.Slerp(cameraRig.rotation, transform.rotation, Time.deltaTime * smooth);
     }
 
     void DrawTrajectory()

@@ -5,7 +5,7 @@ public class Projectile : MonoBehaviour
     public float mass;
     public float radius;
     public Vector3 initialVelocity;
-    public float maxLifetime = 15f; // на случай, если улетит далеко
+    public float maxLifetime = 15f; 
 
     public void Initialize(float m, float r, Vector3 velocity)
     {
@@ -30,7 +30,7 @@ public class Projectile : MonoBehaviour
         Target target = collision.gameObject.GetComponent<Target>();
         if (target != null)
         {
-            target.Hit(); // явно вызываем метод мишени
+            target.Hit(); 
         }
         Destroy(gameObject);
     }
